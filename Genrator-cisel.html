@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generátor čísel</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Segoe UI, Arial, sans-serif;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+}
+
+.karta{
+    background:white;
+    width:90%;
+    max-width:500px;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+}
+
+h1{
+    color:#333;
+    margin-bottom:20px;
+}
+
+#cislo{
+    width:180px;
+    height:180px;
+    margin:20px auto;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:70px;
+    font-weight:bold;
+    color:white;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+    box-shadow:0 10px 30px rgba(79,70,229,0.4);
+}
+
+#info{
+    font-size:20px;
+    color:#666;
+    margin-bottom:25px;
+}
+
+button{
+    border:none;
+    border-radius:15px;
+    padding:15px 30px;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+#tlacitko{
+    background:#4f46e5;
+    color:white;
+}
+
+#restart{
+    background:#16a34a;
+    color:white;
+    display:none;
+}
+
+.konec{
+    font-size:40px !important;
+    width:auto !important;
+    height:auto !important;
+    background:none !important;
+    color:#e11d48 !important;
+    box-shadow:none !important;
+}
+</style>
+</head>
+<body>
+
+<div class="karta">
+    <h1>🎲 Generátor čísel 1–13</h1>
+
+    <div id="cislo">?</div>
+
+    <div id="info">Tah 0 / 25</div>
+
+    <button id="tlacitko" onclick="dalsiCislo()">Další číslo</button>
+
+    <button id="restart" onclick="novaHra()">
+        🔄 Hrát znovu
+    </button>
+</div>
+
+<script>
+let cisla = [];
+let pozice = 0;
+
+function zamichej(pole){
+    for(let i=pole.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [pole[i],pole[j]]=[pole[j],pole[i]];
+    }
+}
+
+function pripravHru(){
+    cisla=[];
+
+    for(let i=1;i<=13;i++){
+        cisla.push(i);
+    }
+
+    while(cisla.length<25){
+        cisla.push(Math.floor(Math.random()*13)+1);
+    }
+
+    zamichej(cisla);
+
+    pozice=0;
+
+    const c=document.getElementById("cislo");
+    c.textContent="?";
+    c.classList.remove("konec");
+
+    document.getElementById("info").textContent="Tah 0 / 25";
+    document.getElementById("tlacitko").style.display="inline-block";
+    document.getElementById("restart").style.display="none";
+}
+
+function dalsiCislo(){
+    if(pozice<25){
+        document.getElementById("cislo").textContent=cisla[pozice];
+        pozice++;
+
+        document.getElementById("info").textContent=
+            `Tah ${pozice} / 25`;
+    }
+
+    if(pozice>=25){
+        setTimeout(() => {
+            const c=document.getElementById("cislo");
+            c.textContent="Hra skončila";
+            c.classList.add("konec");
+
+            document.getElementById("tlacitko").style.display="none";
+            document.getElementById("restart").style.display="inline-block";
+        }, 1500);
+    }
+}
+
+function novaHra(){
+    pripravHru();
+}
+
+pripravHru();
+</script>
+
+</body>
+</html>
